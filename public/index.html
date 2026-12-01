@@ -503,6 +503,7 @@ function renderDogStep(){
   if(dogSel){$('dogStep').innerHTML=`<div class="dogbar"><div class="av">${paw}</div><div><b>${esc(dogSel.name)}</b><div class="meta" style="margin:0"><span class="tag ${type}">${type}</span>${T[type].name} zkoušky${dogSel.handler?' · vůdce '+esc(dogSel.handler):''}</div></div></div>`;return}
   const mine=dogs.filter(d=>d.ownerId===me),others=dogs.filter(d=>d.ownerId!==me),list=[...mine,...others];
   const ready=pendType&&(pendDog||($('nName')&&$('nName').value.trim()));
+  const keepV=['nName','nBreed','nHandler'].map(i=>$(i)&&[i,$(i).value]).filter(Boolean),keepF=document.activeElement&&document.activeElement.id,keepS=keepF&&$(keepF)&&$(keepF).selectionStart;
   $('dogStep').innerHTML=`<form class="card form" id="newDog" style="gap:0">${dogOnly?`<h2>Změnit psa</h2><div class="meta" style="margin:0 0 6px"><span class="tag ${type}">${type}</span>${T[type].name} zkoušky. Druh zkoušky v listu změnit nejde.</div>`:`
   <div class="step">1 · Pes</div>`}
   ${list.length?`<div class="pick">${list.map(d=>`<button type="button" data-pick="${esc(d.id)}" aria-pressed="${pendDog===d.id}"><span><b>${esc(d.name)}</b><div class="meta" style="margin:0">${esc(d.breed)} · ${esc(d.handler)}</div></span><span class="ck" aria-hidden="true">✓</span></button>`).join('')}</div><div class="or">nebo nový pes</div>`:''}
@@ -512,6 +513,8 @@ function renderDogStep(){
   ${dogOnly?'':`<div class="step" style="margin-top:18px">2 · Druh zkoušky</div>
   <div class="tiles">${Object.entries(T).map(([k,x])=>`<button type="button" data-st="${k}" class="t-${k}" aria-pressed="${pendType===k}"><b>${x.name}</b><span>${k} · max ${x.max} b.</span></button>`).join('')}</div>`}
   <button class="btn" type="submit" id="goBtn" style="margin-top:16px">${dogOnly?'Pokračovat v listu':'Začít hodnotit'}</button>${dogOnly?'<button class="btn lt" type="button" data-back="1" style="margin-top:8px">Zpět bez změny</button>':''}<p class="msg" id="nMsg" style="margin-top:8px"></p></form>`;
+  keepV.forEach(([i,v])=>{if($(i))$(i).value=v});
+  if(keepF&&$(keepF)&&$('dogStep').contains($(keepF))){$(keepF).focus();try{if(keepS!=null)$(keepF).setSelectionRange(keepS,keepS)}catch(e){}}
   syncGo();
 }
 function syncGo(){const b=$('goBtn');if(!b)return;const nm=$('nName').value.trim();b.disabled=!(pendType&&(pendDog||nm));
