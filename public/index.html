@@ -366,10 +366,10 @@ let dogSel=null,type='KZVP',st=blank(),editing=null,dogs=[],results=[],db=null,m
 function blank(){return{marks:{},aux:{},ax:{},opt:{},bonus:0}}
 const SRC={
  KZVP:{vystrel:[[null,'1.'],[null,'2.'],[null,'3.'],[null,'4.']],radost:[[null,'1.'],[null,'2.'],[null,'3.'],[null,'4.']],prin:[['navkach','kachna A'],['navkach','kachna B'],['dohlkach',''],['aport','']],posl:[['navkach',''],['rakosi',''],['dohlkach',''],['aport','']]},
- KPZ:{vystrel:[[null,'1.'],[null,'2.'],[null,'3.'],[null,'4.']],radost:[[null,'1.'],[null,'2.'],[null,'3.'],[null,'4.']],prin:[['dohlpern',''],['aport','']],posl:[['vyhl',''],['kachna',''],['dohlpern',''],['aport','']]},
- KLZ:{vystrel:[[null,'1.'],[null,'2.'],[null,'3.'],[null,'4.']],radost:[[null,'1.'],[null,'2.'],[null,'3.'],[null,'4.']],prin:[['ldohlsrst','']],posl:[['vyhl',''],['ldohlsrst','']]},
+ KPZ:{nos:[[null,'1.'],[null,'2.'],[null,'3.'],[null,'4.']],vystrel:[[null,'1.'],[null,'2.'],[null,'3.'],[null,'4.']],radost:[[null,'1.'],[null,'2.'],[null,'3.'],[null,'4.']],prin:[['dohlpern',''],['aport','']],posl:[['vyhl',''],['kachna',''],['dohlpern',''],['aport','']]},
+ KLZ:{nos:[[null,'1.'],[null,'2.'],[null,'3.'],[null,'4.']],vystrel:[[null,'1.'],[null,'2.'],[null,'3.'],[null,'4.']],radost:[[null,'1.'],[null,'2.'],[null,'3.'],[null,'4.']],prin:[['ldohlsrst','']],posl:[['vyhl',''],['ldohlsrst','']]},
  KVZPR:{lradost:[[null,'1.'],[null,'2.'],[null,'3.'],[null,'4.']],vradost:[[null,'1.'],[null,'2.'],[null,'3.'],[null,'4.']],pradost:[[null,'1.'],[null,'2.'],[null,'3.'],[null,'4.']],nos:[[null,'les'],[null,'voda'],[null,'pole']],vystrel:[['paport','pole'],['lstan','les'],['vnavkach','voda']],prkach:[['vnavkach','kachna A'],['vnavkach','kachna B'],['vdohlkach','']],prpern:[['pnav1',''],['pnav2',''],['pdohl','pernatá'],['paport','']],prsrst:[['ldohlsrst','1. kus'],['ldohlsrst','2. kus'],['pdohl','srstnatá']],vposl:[['vnavkach','']]}};
-const LOCK={KVZPR:['nos','vystrel','lposl','vposl','pposl','lradost','vradost','pradost'],KZVP:['prin','posl','radost','vystrel'],KPZ:['posl','radost','vystrel'],KLZ:['posl','radost','vystrel']};const locked=id=>(LOCK[type]||[]).includes(id);
+const LOCK={KVZPR:['nos','vystrel','lposl','vposl','pposl','lradost','vradost','pradost'],KZVP:['prin','posl','radost','vystrel'],KPZ:['posl','radost','vystrel','nos'],KLZ:['posl','radost','vystrel','nos']};const locked=id=>(LOCK[type]||[]).includes(id);
 const srcOf=(t,id)=>(SRC[t]||{})[id]||null;
 // slots that belong under a given discipline card: [{target,key,label}]
 function slotsUnder(t,id){const out=[];const S=SRC[t]||{};for(const [tg,list] of Object.entries(S))list.forEach(([from,lab],i)=>{if(from===id||(from===null&&tg===id))out.push({tg,key:String(i),lab})});return out}
