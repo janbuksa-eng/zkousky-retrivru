@@ -369,7 +369,7 @@ const SRC={
  KPZ:{prin:[['dohlpern',''],['aport','']],posl:[['vyhl',''],['kachna',''],['dohlpern',''],['aport','']]},
  KLZ:{prin:[['ldohlsrst','']],posl:[['vyhl',''],['ldohlsrst','']]},
  KVZPR:{nos:[[null,'les'],[null,'voda'],[null,'pole']],vystrel:[['paport','pole'],['lstan','les'],['vnavkach','voda']],prkach:[['vnavkach','kachna A'],['vnavkach','kachna B'],['vdohlkach','']],prpern:[['pnav1',''],['pnav2',''],['pdohl','pernatá'],['paport','']],prsrst:[['ldohlsrst','1. kus'],['ldohlsrst','2. kus'],['pdohl','srstnatá']],vposl:[['vnavkach','']]}};
-const LOCK={KVZPR:['nos','vystrel'],KZVP:['prin']};const locked=id=>(LOCK[type]||[]).includes(id);
+const LOCK={KVZPR:['nos','vystrel','lposl','vposl','pposl'],KZVP:['prin','posl'],KPZ:['posl'],KLZ:['posl']};const locked=id=>(LOCK[type]||[]).includes(id);
 const srcOf=(t,id)=>(SRC[t]||{})[id]||null;
 // slots that belong under a given discipline card: [{target,key,label}]
 function slotsUnder(t,id){const out=[];const S=SRC[t]||{};for(const [tg,list] of Object.entries(S))list.forEach(([from,lab],i)=>{if(from===id||(from===null&&tg===id))out.push({tg,key:String(i),lab})});return out}
