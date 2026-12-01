@@ -7,7 +7,7 @@ compatibility_date = "2025-01-01"
 binding = "DB"
 database_name = "zkousky-retrivru-db"
 # Sem vložte "database_id", které vypíše příkaz: npx wrangler d1 create zkousky-retrivru-db
-database_id = "VLOZTE-SEM-DATABASE-ID"
+database_id = "8c2cdb53-3217-4e3d-a5e6-f590e7672061"
 
 # Volitelné: kód klubu (aby data nemohl měnit kdokoliv s odkazem).
 # Nastavuje se raději v Cloudflare: Pages > projekt > Settings > Variables and secrets > CLUB_CODE
