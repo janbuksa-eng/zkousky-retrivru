@@ -503,7 +503,7 @@ function renderDogStep(){
   if(dogSel){$('dogStep').innerHTML=`<div class="dogbar"><div class="av">${paw}</div><div><b>${esc(dogSel.name)}</b><div class="meta" style="margin:0"><span class="tag ${type}">${type}</span>${T[type].name} zkoušky${dogSel.handler?' · vůdce '+esc(dogSel.handler):''}</div></div></div>`;return}
   const mine=dogs.filter(d=>d.ownerId===me),others=dogs.filter(d=>d.ownerId!==me),list=[...mine,...others];
   const ready=pendType&&(pendDog||($('nName')&&$('nName').value.trim()));
-  $('dogStep').innerHTML=`<form class="card form" id="newDog" style="gap:0">${dogOnly?`<h2>Změnit psa</h2><div class="meta" style="margin:0 0 6px"><span class="tag ${type}">${type}</span>${T[type].name} zkoušky. Druh zkoušky v listu změnit nejde.</div>`:`<h2>Nový list</h2>
+  $('dogStep').innerHTML=`<form class="card form" id="newDog" style="gap:0">${dogOnly?`<h2>Změnit psa</h2><div class="meta" style="margin:0 0 6px"><span class="tag ${type}">${type}</span>${T[type].name} zkoušky. Druh zkoušky v listu změnit nejde.</div>`:`
   <div class="step">1 · Pes</div>`}
   ${list.length?`<div class="pick">${list.map(d=>`<button type="button" data-pick="${esc(d.id)}" aria-pressed="${pendDog===d.id}"><span><b>${esc(d.name)}</b><div class="meta" style="margin:0">${esc(d.breed)} · ${esc(d.handler)}</div></span><span class="ck" aria-hidden="true">✓</span></button>`).join('')}</div><div class="or">nebo nový pes</div>`:''}
   <div class="form"><label>Jméno psa<input id="nName" placeholder="např. Aron z Lipové aleje" autocomplete="off"></label>
