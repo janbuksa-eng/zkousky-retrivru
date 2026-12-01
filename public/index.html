@@ -283,7 +283,7 @@ const T={
   ['vodeni','Vodění psa',[['volně',4],['na řemeni',2]]],
   ['posl','Poslušnost a ovladatelnost',6,0,1,'pomocné z disc. 1, 2, 3 a 4'],
   ['stanv','Chování na stanovišti u vody',2],
-  ['radost','Radost z práce',4,0,1,'1 pomocná za skupinu']]}]},
+  ['radost','Radost z práce',4,0,1,'až 4 pomocné známky, stačí jedna']]}]},
  KPZ:{name:'Podzimní',full:'Klubové podzimní zkoušky retrieverů – KPZ CACT',th:[174,140,116],max:232,secs:[{rows:[
   ['nos','Nos',8],
   ['vyhl','Vyhledávání',5,[2,1,1]],
@@ -293,7 +293,7 @@ const T={
   ['dohlpern','Dohledávka a přinášení pernaté',5],
   ['vystrel','Chování po výstřelu',2],
   ['vodeni','Vodění psa',[['volně',4],['na řemeni',2]]],
-  ['radost','Radost z práce',4,0,1,'1 pomocná za skupinu'],
+  ['radost','Radost z práce',4,0,1,'až 4 pomocné známky, stačí jedna'],
   ['posl','Poslušnost a ovladatelnost',6,0,1,'pomocné z disc. 2, 5, 6 a 11'],
   ['aport','Aport v terénu',4],
   ['prin','Přinášení',6,0,1,'pomocné z disc. 6 a 11']]}]},
@@ -310,7 +310,7 @@ const T={
   ['posl','Poslušnost a ovladatelnost',6,[3,3,1],1,'pomocné z disc. 2 a 3'],
   ['vodeni','Vodění psa',[['volně',4],['na řemeni',2]]],
   ['prin','Přinášení',6,0,1,'hodnotí se u disc. 3'],
-  ['radost','Radost z práce',4,0,1,'1 pomocná za skupinu']]}]},
+  ['radost','Radost z práce',4,0,1,'až 4 pomocné známky, stačí jedna']]}]},
  KVZPR:{name:'Všestranné',full:'Klubové všestranné zkoušky přinášení retrieverů – KVZPR CACT',th:[396,317,264],max:552,secs:[
   {rows:[['nos','Nos',8,0,1,'pomocné 1× za les, vodu a pole'],['vystrel','Chování po výstřelu',2,0,1]]},
   {name:'Práce v lese',rows:[
@@ -365,11 +365,11 @@ const chev='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="
 let dogSel=null,type='KZVP',st=blank(),editing=null,dogs=[],results=[],db=null,me=null,pad=null;const closed=new Set();
 function blank(){return{marks:{},aux:{},ax:{},opt:{},bonus:0}}
 const SRC={
- KZVP:{prin:[['navkach','kachna A'],['navkach','kachna B'],['dohlkach',''],['aport','']],posl:[['navkach',''],['rakosi',''],['dohlkach',''],['aport','']]},
- KPZ:{prin:[['dohlpern',''],['aport','']],posl:[['vyhl',''],['kachna',''],['dohlpern',''],['aport','']]},
- KLZ:{prin:[['ldohlsrst','']],posl:[['vyhl',''],['ldohlsrst','']]},
- KVZPR:{nos:[[null,'les'],[null,'voda'],[null,'pole']],vystrel:[['paport','pole'],['lstan','les'],['vnavkach','voda']],prkach:[['vnavkach','kachna A'],['vnavkach','kachna B'],['vdohlkach','']],prpern:[['pnav1',''],['pnav2',''],['pdohl','pernatá'],['paport','']],prsrst:[['ldohlsrst','1. kus'],['ldohlsrst','2. kus'],['pdohl','srstnatá']],vposl:[['vnavkach','']]}};
-const LOCK={KVZPR:['nos','vystrel','lposl','vposl','pposl'],KZVP:['prin','posl'],KPZ:['posl'],KLZ:['posl']};const locked=id=>(LOCK[type]||[]).includes(id);
+ KZVP:{radost:[[null,'1.'],[null,'2.'],[null,'3.'],[null,'4.']],prin:[['navkach','kachna A'],['navkach','kachna B'],['dohlkach',''],['aport','']],posl:[['navkach',''],['rakosi',''],['dohlkach',''],['aport','']]},
+ KPZ:{radost:[[null,'1.'],[null,'2.'],[null,'3.'],[null,'4.']],prin:[['dohlpern',''],['aport','']],posl:[['vyhl',''],['kachna',''],['dohlpern',''],['aport','']]},
+ KLZ:{radost:[[null,'1.'],[null,'2.'],[null,'3.'],[null,'4.']],prin:[['ldohlsrst','']],posl:[['vyhl',''],['ldohlsrst','']]},
+ KVZPR:{lradost:[[null,'1.'],[null,'2.'],[null,'3.'],[null,'4.']],vradost:[[null,'1.'],[null,'2.'],[null,'3.'],[null,'4.']],pradost:[[null,'1.'],[null,'2.'],[null,'3.'],[null,'4.']],nos:[[null,'les'],[null,'voda'],[null,'pole']],vystrel:[['paport','pole'],['lstan','les'],['vnavkach','voda']],prkach:[['vnavkach','kachna A'],['vnavkach','kachna B'],['vdohlkach','']],prpern:[['pnav1',''],['pnav2',''],['pdohl','pernatá'],['paport','']],prsrst:[['ldohlsrst','1. kus'],['ldohlsrst','2. kus'],['pdohl','srstnatá']],vposl:[['vnavkach','']]}};
+const LOCK={KVZPR:['nos','vystrel','lposl','vposl','pposl','lradost','vradost','pradost'],KZVP:['prin','posl','radost'],KPZ:['posl','radost'],KLZ:['posl','radost']};const locked=id=>(LOCK[type]||[]).includes(id);
 const srcOf=(t,id)=>(SRC[t]||{})[id]||null;
 // slots that belong under a given discipline card: [{target,key,label}]
 function slotsUnder(t,id){const out=[];const S=SRC[t]||{};for(const [tg,list] of Object.entries(S))list.forEach(([from,lab],i)=>{if(from===id||(from===null&&tg===id))out.push({tg,key:String(i),lab})});return out}
