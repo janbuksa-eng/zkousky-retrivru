@@ -475,7 +475,7 @@ function formMode(){
   if(!db)$('saveMsg').textContent='Ukládání tu není k dispozici. Počítání funguje i tak.';
   else if(dogSel&&!dogSel.id)$('saveMsg').textContent='Tento pes není uložený, list nejde uložit.';
 }
-function resetForm(){st=blank();editing=null;pad=null;dogSel=null;dogOnly=false;pendType=null;pendDog=null;renderDogStep();$('fNote').value='';$('fPlace').value='';$('fNacina').checked=false;$('fDate').value=new Date().toISOString().slice(0,10);$('saveMsg').textContent='';formMode();renderSheet();scrollTo(0,0)}
+function resetForm(){st=blank();editing=null;pad=null;dogSel=null;dogOnly=false;pendType=null;pendDog=null;$('dogStep').innerHTML='';lastDogHtml='';renderDogStep();$('fNote').value='';$('fPlace').value='';$('fNacina').checked=false;$('fDate').value=new Date().toISOString().slice(0,10);$('saveMsg').textContent='';formMode();renderSheet();scrollTo(0,0)}
 $('resetBtn').onclick=()=>{const b=$('resetBtn');if(b.dataset.sure!=='1'&&evaluate(type,st,false).missing<rowsOf(type).length){b.dataset.sure='1';b.textContent='Opravdu? Neuložené známky se ztratí';setTimeout(()=>{b.dataset.sure='';b.textContent='Nový list'},4000);return}b.dataset.sure='';b.textContent='Nový list';resetForm()};
 $('delBtn').onclick=async()=>{const b=$('delBtn');if(!db||!editing||editing.ownerId!==me)return;
   if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='Klepni znovu, výsledek se smaže natrvalo';setTimeout(()=>{if(b.classList.contains('sure')){b.classList.remove('sure');b.textContent='Smazat tento výsledek'}},5000);return}
@@ -496,7 +496,7 @@ $('saveForm').addEventListener('submit',async ev=>{
 
 const paw='<svg viewBox="0 0 24 24"><circle cx="5.5" cy="10" r="2"/><circle cx="9.5" cy="5.5" r="2"/><circle cx="14.5" cy="5.5" r="2"/><circle cx="18.5" cy="10" r="2"/><path d="M12 12c-3 0-5.5 4-5.5 6.5 0 1.5 1.5 2.5 3 2l2.5-.8 2.5.8c1.5.5 3-.5 3-2C17.5 16 15 12 12 12z"/></svg>';
 let lastHandler='';try{lastHandler=localStorage.getItem('zr-handler')||''}catch(e){}
-let prevDog=null,pendType=null,pendDog=null,dogOnly=false;
+let prevDog=null,pendType=null,pendDog=null,dogOnly=false,lastDogHtml='';
 function renderDogStep(){
   $('afterDog').hidden=!dogSel;$('score').hidden=!dogSel;
   document.body.dataset.t=dogSel?type:(pendType||'none');
@@ -504,7 +504,7 @@ function renderDogStep(){
   const mine=dogs.filter(d=>d.ownerId===me),others=dogs.filter(d=>d.ownerId!==me),list=[...mine,...others];
   const ready=pendType&&(pendDog||($('nName')&&$('nName').value.trim()));
   const keepV=['nName','nBreed','nHandler'].map(i=>$(i)&&[i,$(i).value]).filter(Boolean),keepF=document.activeElement&&document.activeElement.id,keepS=keepF&&$(keepF)&&$(keepF).selectionStart;
-  $('dogStep').innerHTML=`<form class="card form" id="newDog" style="gap:0">${dogOnly?`<h2>Změnit psa</h2><div class="meta" style="margin:0 0 6px"><span class="tag ${type}">${type}</span>${T[type].name} zkoušky. Druh zkoušky v listu změnit nejde.</div>`:`
+  const html=`<form class="card form" id="newDog" style="gap:0">${dogOnly?`<h2>Změnit psa</h2><div class="meta" style="margin:0 0 6px"><span class="tag ${type}">${type}</span>${T[type].name} zkoušky. Druh zkoušky v listu změnit nejde.</div>`:`
   <div class="step">1 · Pes</div>`}
   ${list.length?`<div class="pick">${list.map(d=>`<button type="button" data-pick="${esc(d.id)}" aria-pressed="${pendDog===d.id}"><span><b>${esc(d.name)}</b><div class="meta" style="margin:0">${esc(d.breed)} · ${esc(d.handler)}</div></span><span class="ck" aria-hidden="true">✓</span></button>`).join('')}</div><div class="or">nebo nový pes</div>`:''}
   <div class="form"><label>Jméno psa<input id="nName" placeholder="např. Aron z Lipové aleje" autocomplete="off"></label>
@@ -513,6 +513,8 @@ function renderDogStep(){
   ${dogOnly?'':`<div class="step" style="margin-top:18px">2 · Druh zkoušky</div>
   <div class="tiles">${Object.entries(T).map(([k,x])=>`<button type="button" data-st="${k}" class="t-${k}" aria-pressed="${pendType===k}"><b>${x.name}</b><span>${k} · max ${x.max} b.</span></button>`).join('')}</div>`}
   <button class="btn" type="submit" id="goBtn" style="margin-top:16px">${dogOnly?'Pokračovat v listu':'Začít hodnotit'}</button>${dogOnly?'<button class="btn lt" type="button" data-back="1" style="margin-top:8px">Zpět bez změny</button>':''}<p class="msg" id="nMsg" style="margin-top:8px"></p></form>`;
+  if(html===lastDogHtml&&$('newDog')){syncGo();return}
+  lastDogHtml=html;$('dogStep').innerHTML=html;
   keepV.forEach(([i,v])=>{if($(i))$(i).value=v});
   if(keepF&&$(keepF)&&$('dogStep').contains($(keepF))){$(keepF).focus();try{if(keepS!=null)$(keepF).setSelectionRange(keepS,keepS)}catch(e){}}
   syncGo();
