@@ -504,18 +504,18 @@ function renderDogStep(){
   const mine=dogs.filter(d=>d.ownerId===me),others=dogs.filter(d=>d.ownerId!==me),list=[...mine,...others];
   const ready=pendType&&(pendDog||($('nName')&&$('nName').value.trim()));
   $('dogStep').innerHTML=`<form class="card form" id="newDog" style="gap:0">${dogOnly?`<h2>Změnit psa</h2><div class="meta" style="margin:0 0 6px"><span class="tag ${type}">${type}</span>${T[type].name} zkoušky. Druh zkoušky v listu změnit nejde.</div>`:`<h2>Nový list</h2>
-  <div class="step">1 · Druh zkoušky</div>
-  <div class="tiles">${Object.entries(T).map(([k,x])=>`<button type="button" data-st="${k}" class="t-${k}" aria-pressed="${pendType===k}"><b>${x.name}</b><span>${k} · max ${x.max} b.</span></button>`).join('')}</div>`}
-  ${dogOnly?'':'<div class="step" style="margin-top:18px">2 · Pes</div>'}
+  <div class="step">1 · Pes</div>`}
   ${list.length?`<div class="pick">${list.map(d=>`<button type="button" data-pick="${esc(d.id)}" aria-pressed="${pendDog===d.id}"><span><b>${esc(d.name)}</b><div class="meta" style="margin:0">${esc(d.breed)} · ${esc(d.handler)}</div></span><span class="ck" aria-hidden="true">✓</span></button>`).join('')}</div><div class="or">nebo nový pes</div>`:''}
   <div class="form"><label>Jméno psa<input id="nName" placeholder="např. Aron z Lipové aleje" autocomplete="off"></label>
   <label>Plemeno<select id="nBreed">${['Labradorský retrívr','Zlatý retrívr','Flat coated retrívr','Chesapeake bay retrívr','Curly Coated Retriever','Novoskotský retrívr'].map(b=>`<option>${b}</option>`).join('')}</select></label>
   <label>Vůdce<input id="nHandler" placeholder="jméno vůdce" autocomplete="name" value="${esc(lastHandler)}"></label></div>
+  ${dogOnly?'':`<div class="step" style="margin-top:18px">2 · Druh zkoušky</div>
+  <div class="tiles">${Object.entries(T).map(([k,x])=>`<button type="button" data-st="${k}" class="t-${k}" aria-pressed="${pendType===k}"><b>${x.name}</b><span>${k} · max ${x.max} b.</span></button>`).join('')}</div>`}
   <button class="btn" type="submit" id="goBtn" style="margin-top:16px">${dogOnly?'Pokračovat v listu':'Začít hodnotit'}</button>${dogOnly?'<button class="btn lt" type="button" data-back="1" style="margin-top:8px">Zpět bez změny</button>':''}<p class="msg" id="nMsg" style="margin-top:8px"></p></form>`;
   syncGo();
 }
 function syncGo(){const b=$('goBtn');if(!b)return;const nm=$('nName').value.trim();b.disabled=!(pendType&&(pendDog||nm));
-  $('nMsg').textContent=!pendType?'Vyber druh zkoušky.':!(pendDog||nm)?'Vyber psa, nebo napiš jméno nového.':''}
+  $('nMsg').textContent=!(pendDog||nm)?'Vyber psa, nebo napiš jméno nového.':!pendType?'Vyber druh zkoušky.':''}
 $('dogStep').addEventListener('click',ev=>{
   const st_=ev.target.closest('[data-st]');if(st_){pendType=st_.dataset.st;document.body.dataset.t=pendType;document.querySelectorAll('[data-st]').forEach(b=>b.setAttribute('aria-pressed',b===st_));syncGo();return}
   const p=ev.target.closest('[data-pick]');if(p){pendDog=pendDog===p.dataset.pick?null:p.dataset.pick;if(pendDog)$('nName').value='';document.querySelectorAll('[data-pick]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pick===pendDog));syncGo();return}
