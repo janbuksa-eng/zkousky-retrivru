@@ -1,0 +1,13 @@
+# Nastavení projektu pro Cloudflare Pages
+name = "zkousky-retrivru"
+pages_build_output_dir = "public"
+compatibility_date = "2025-01-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "zkousky-retrivru-db"
+# Sem vložte "database_id", které vypíše příkaz: npx wrangler d1 create zkousky-retrivru-db
+database_id = "VLOZTE-SEM-DATABASE-ID"
+
+# Volitelné: kód klubu (aby data nemohl měnit kdokoliv s odkazem).
+# Nastavuje se raději v Cloudflare: Pages > projekt > Settings > Variables and secrets > CLUB_CODE

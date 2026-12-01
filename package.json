@@ -1,0 +1,13 @@
+{
+  "name": "zkousky-retrivru",
+  "private": true,
+  "scripts": {
+    "db:init": "wrangler d1 execute zkousky-retrivru-db --remote --file=schema.sql",
+    "db:init:local": "wrangler d1 execute zkousky-retrivru-db --local --file=schema.sql",
+    "dev": "wrangler pages dev",
+    "deploy": "wrangler pages deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
